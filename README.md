@@ -65,8 +65,6 @@ A web-based Student Management System developed using Python Django, MySQL, HTML
 
 GitHub: https://github.com/riyazpatel-codes
 
-## Project Screenshots
-
 ### Dashboard
 ![Dashboard](screenshots/dashboard.png)
 
