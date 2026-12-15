@@ -64,3 +64,14 @@ A web-based Student Management System developed using Python Django, MySQL, HTML
 **Riyaz Patel**
 
 GitHub: https://github.com/riyazpatel-codes
+
+## Project Screenshots
+
+### Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### Add Student
+![Add Student](screenshots/add-student.png)
+
+### Student List
+![Student List](screenshots/student-list.png)
