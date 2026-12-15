@@ -1,0 +1,43 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudentDesk | Dashboard</title>
+  <link rel="stylesheet" href="{% static 'myapp/style.css' %}">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="{% url 'displayStudent' %}"><span class="brand-mark">S</span><span>Student<span class="brand-light">Desk</span></span></a>
+    <div class="side-label">WORKSPACE</div>
+    <nav class="side-nav">
+      <a class="nav-link active" href="{% url 'displayStudent' %}"><span class="nav-icon">▦</span> Dashboard</a>
+      <a class="nav-link" href="{% url 'insert' %}"><span class="nav-icon">＋</span> Add student</a>
+    </nav>
+    <div class="sidebar-bottom"><div class="help-card"><div class="help-icon">✦</div><strong>Keep things organized</strong><p>Manage student records in one simple place.</p></div><div class="profile"><div class="avatar">AD</div><div><strong>Administrator</strong><small>Workspace</small></div></div></div>
+  </aside>
+  <main class="main-content">
+    <header class="topbar"><div><span class="eyebrow">OVERVIEW</span><h1>Dashboard</h1></div><a class="button button-primary" href="{% url 'insert' %}"><span>＋</span> Add student</a></header>
+    <section class="welcome-row"><div><h2>Welcome back</h2><p>Here’s what’s happening with your student records.</p></div><div class="date-chip">● &nbsp; Student management</div></section>
+    <section class="stats-grid">
+      <article class="stat-card"><div class="stat-top"><span>Total students</span><span class="stat-icon blue">♙</span></div><div class="stat-number">{{ std_records|length }}</div><div class="stat-foot">Records in your database</div></article>
+      <article class="stat-card"><div class="stat-top"><span>Workspace</span><span class="stat-icon green">✓</span></div><div class="stat-number stat-word">Active</div><div class="stat-foot">Your student desk is ready</div></article>
+      <article class="stat-card"><div class="stat-top"><span>Record tools</span><span class="stat-icon purple">⚙</span></div><div class="stat-number stat-word">CRUD</div><div class="stat-foot">Create · Read · Update · Delete</div></article>
+    </section>
+    <section class="panel">
+      <div class="panel-heading"><div><h2>Student directory</h2><p>View and manage all student information.</p></div><div class="table-tools"><label class="search-box"><span>⌕</span><input id="studentSearch" type="search" placeholder="Search students..."></label><a class="button button-primary button-small" href="{% url 'insert' %}">＋ Add new</a></div></div>
+      <div class="table-wrap"><table id="studentTable"><thead><tr><th>STUDENT</th><th>EMAIL</th><th>CONTACT</th><th>COURSE</th><th>FEES</th><th class="actions-heading">ACTIONS</th></tr></thead><tbody>
+      {% for student in std_records %}
+        <tr><td><div class="student-cell"><span class="student-avatar">{{ student.name|slice:":1"|upper }}</span><strong>{{ student.name }}</strong></div></td><td>{{ student.email }}</td><td>{{ student.contact }}</td><td><span class="course-pill">{{ student.course }}</span></td><td class="fee-cell">₹{{ student.fees }}</td><td><div class="actions"><a class="action-link edit-link" href="{% url 'updateStudent' student.id %}">Edit</a><a class="action-link delete-link" href="{% url 'deleteStudent' student.id %}" onclick="return confirm('Are you sure you want to delete this student?')">Delete</a></div></td></tr>
+      {% empty %}
+        <tr><td colspan="6"><div class="empty-state"><div class="empty-icon">♙</div><strong>No students yet</strong><p>Add your first student to see their details here.</p><a class="button button-primary button-small" href="{% url 'insert' %}">＋ Add student</a></div></td></tr>
+      {% endfor %}
+      </tbody></table></div>
+      <div class="panel-footer">Showing <strong>{{ std_records|length }}</strong> student record{{ std_records|length|pluralize }}</div>
+    </section>
+    <footer class="page-footer">StudentDesk <span>·</span> Simple student record management</footer>
+  </main>
+</div>
+<script src="{% static 'myapp/app.js' %}"></script>
+</body></html>
